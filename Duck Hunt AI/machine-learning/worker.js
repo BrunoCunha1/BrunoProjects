@@ -60,6 +60,7 @@ async function runInference(input) {
 
 * Uso de generator (function*):
 * - Permite enviar cada predição assim que processada, sem criar lista intermediária
+* /
 */
 
 function * processPredictions({ boxes, scores, classes }, width, height) {
