@@ -1,38 +1,54 @@
-# DUCK HUNT JS v3.0
 
-[Play the game](https://duckhuntjs.com)
+# 🦆 Duck Hunt AI
 
-This is an implementation of DuckHunt in Javascript and HTML5. It uses the PixiJS rendering engine, Green Sock Animations, Howler, and Bluebird Promises.
+Projeto inspirado no clássico **Duck Hunt**, desenvolvido com JavaScript e HTML5 utilizando PixiJS, com integração de Inteligência Artificial para detectar patos e automatizar a mira e os disparos durante a partida.
 
-## Rendering
-This game supports WebGL and Canvas rendering via the PixiJS rendering engine.
+## 🚀 Sobre o projeto
 
-## Audio
-This game will attempt to use the WebAudioAPI and fallback to HTML5 Audio if necessary. Audio is loaded and controlled via HowlerJS.
+O projeto utiliza TensorFlow.js e um modelo YOLOv5n para identificar automaticamente os patos exibidos na tela do jogo.
 
-## Tweening
-The animations in this game are a combination of PixiJS MovieClips built from sprite images and tweens. Since PixiJS doesn't provide a tweening API, Green Sock was used.
+A aplicação captura periodicamente a imagem do canvas e encaminha os dados para um Web Worker, responsável por executar o modelo de detecção e processar os resultados sem bloquear a interface principal.
 
-## Game Logic
-The flow of this game is managed using Javascript. The main chunks of business logic are implemented as ES6 classes which are transpiled to ES5 using Babel.
+A partir das detecções, o sistema calcula o centro de cada bounding box, converte as coordenadas para a posição correspondente no jogo e executa automaticamente a movimentação da mira e o disparo.
 
-## Working With This Repo
+## ⚙️ Como funciona
 
- - You must have [nodejs](https://nodejs.org/) installed.
- - Clone the repo into a directory of your choice
- - `cd` into that directory and run `npm install`
- - Use `npm start` to start a local webserver which will make the site available at http://localhost:8080/. Cross origin errors prevent this project from being accessed in the browser with the `file://` protocol. This will also trigger automatic builds and reloads of the page when changes are detected in the `src` directory.
- - If you want to manually cut a build of the application code run `npm run build`
- 
-## Working With Audio and Visual Assets
-This repo ships with committed dist files to make it easy for developers to get up and running. If you really want to get into some leet haxing and change the way
-this game looks and sounds then you'll need to work with audio and image sprites. The following tasks make that possible: 
+1. **Captura da tela:** a cada 200 ms, o canvas do jogo é capturado.
+2. **Processamento paralelo:** a imagem é enviada para um Web Worker.
+3. **Detecção com IA:** o modelo YOLOv5n identifica os objetos pertencentes à classe treinada.
+4. **Filtragem:** as previsões são selecionadas conforme o índice de confiança.
+5. **Cálculo das coordenadas:** o centro de cada objeto é obtido por meio da bounding box:
 
- - To rebuild audio assets use `npm run audio` (there is a hard dependency on [ffmpeg](https://ffmpeg.org/download.html) to run this task)
- - To rebuild image assets use `npm run images` (there is a hard dependency on [texturepacker](https://www.codeandweb.com/texturepacker/download) to run this task)
+   ```javascript
+   const centerX = (x1 + x2) / 2;
+   const centerY = (y1 + y2) / 2;
+   ```
 
-## Bugs
-Please report bugs as [issues](https://github.com/MattSurabian/DuckHunt-JS/issues).
+6. **Automação:** as coordenadas são convertidas para a posição real do jogo, movimentando a mira e acionando o disparo por meio do método `handleClick`.
 
-## Contributing
-Pull requests are welcome! Please ensure code style and quality compliance with `npm run lint` and include any built files.
+## 🛠️ Tecnologias utilizadas
+
+- **JavaScript** — lógica e comportamento da aplicação.
+- **HTML5 Canvas** — renderização e captura da tela do jogo.
+- **PixiJS** — renderização gráfica e animações.
+- **TensorFlow.js** — execução do modelo de Inteligência Artificial.
+- **YOLOv5n** — detecção e localização dos patos.
+- **Web Workers** — processamento em segundo plano.
+
+## 🧠 Conceitos aplicados
+
+- Visão computacional.
+- Detecção de objetos com Inteligência Artificial.
+- Processamento assíncrono e paralelo.
+- Comunicação entre Main Thread e Web Worker.
+- Manipulação de imagens e canvas.
+- Conversão de coordenadas e bounding boxes.
+- Automação de interações em jogos.
+
+## 🎯 Objetivo
+
+Explorar a integração entre desenvolvimento web e Inteligência Artificial, aplicando técnicas de visão computacional para reconhecer elementos visuais e automatizar interações em tempo real.
+
+---
+
+**Desenvolvido como projeto pessoal de estudo e experimentação.** 🚀
